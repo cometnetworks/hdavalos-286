@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hernández y Dávalos 286 - Presentación Interactiva</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Descubre Hernández y Dávalos 286, un proyecto de 12 departamentos en la Alcaldía Cuauhtémoc, CDMX.">
+    <meta name="keywords" content="Hernández y Dávalos 286, Inmobiliaria, Departamentos, CDMX, Inversión, INVI">
+    
+    <!-- Estilos -->
+    <style>
+        :root {
+            /* Paleta de colores principal (Púrpura) */
+            --color-background: #0f172a; /* Azul oscuro/negro */
+            --color-text: #EAEAEA;
+            --color-primary: #a855f7; /* Púrpura principal */
+            --color-primary-dark: #9333ea;
+            --color-card-bg: #1e293b; /* Azul/gris oscuro */
+            --color-border: #334155;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Crítico para el slider */
+            background: var(--color-background);
+            color: var(--color-text);
+            font-family: var(--font-main);
+            scroll-behavior: smooth;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slides-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Contenedor de todos los slides, se moverá horizontalmente */
+        .slides-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            /* Transición lateral */
+            transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        /* Estilo base para cada slide */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            flex-shrink: 0; /* Evita que los slides se encojan */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 80px; /* Espacio para que el contenido respire */
+        }
+
+        /* --- Slide 1: Hero --- */
+        .hero-slide {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-slide video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+            opacity: 0.25; /* Opacidad sutil */
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.5) 0%, var(--color-background) 90%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 900px;
+        }
+
+        .logo-group {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .logo-group img {
+            height: 50px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+            color: var(--color-primary);
+            text-shadow: 0 2px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .hero-content .tagline {
+            font-size: clamp(1.2rem, 4vw, 1.75rem);
+            color: var(--color-text);
+            font-weight: 300;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-info {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            line-height: 1.7;
+            color: #BDBDBD;
+            font-weight: 400;
+        }
+
+        .hero-info p {
+            margin: 8px 0;
+        }
+
+        .hero-info .highlight {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.25);
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: var(--color-primary-dark);
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4);
+        }
+
+        /* --- Slides de Contenido --- */
+        .content-slide {
+            padding: clamp(40px, 8vw, 80px);
+            overflow-y: auto; /* Permite scroll si el contenido excede */
+            overflow-x: hidden;
+            display: block; /* Para permitir scroll interno */
+            text-align: center; /* Centrar contenido por defecto */
+        }
+
+        .content-slide h2 {
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--color-primary);
+            letter-spacing: -1px;
+        }
+
+        .content-slide .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #BDBDBD;
+            text-align: center;
+            font-weight: 300;
+            margin-bottom: 50px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: left; /* Contenido de las tarjetas a la izquierda */
+        }
+
+        .card {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            /* Borde de acento */
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .card:hover {
+            border-color: var(--color-primary);
+            background: #27364b;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            color: var(--color-primary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card p, .card li {
+            color: #C0C0C0;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .card li {
+            display: flex;
+            align-items: flex-start;
+            margin: 10px 0;
+        }
+        
+        /* Checkmark de acento */
+        .card li:before {
+            content: "✓";
+            color: var(--color-primary);
+            margin-right: 12px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* --- Contenedor de Video (énfasis) --- */
+        .video-thumbnail-wrapper {
+            max-width: 900px; /* Para videos individuales */
+            width: 100%;
+            height: clamp(200px, 50vh, 450px); /* Altura controlada */
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            border: 1px solid var(--color-border);
+            background: #000;
+            position: relative;
+            cursor: pointer; /* Indicar que es clickeable */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-thumbnail-wrapper:hover {
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.2);
+            border-color: var(--color-primary);
+            transform: scale(1.02);
+        }
+
+        .video-thumbnail-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #000;
+            pointer-events: none; /* Evita que el click se vaya al video */
+        }
+
+        /* --- Galería de Videos e Imágenes --- */
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid var(--color-border);
+            aspect-ratio: 16/9; /* Proporción de video común */
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover {
+            /* transform: scale(1.05); */ /* <--- ELIMINADO: Esta es la causa más probable del bug */
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.2);
+            border-color: var(--color-primary);
+            z-index: 10;
+        }
+        
+        .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+        
+        /* Imagen de plano */
+        .plan-image-container {
+            max-width: 900px; /* Tamaño ajustado */
+            width: 100%;
+            max-height: 70vh; /* Para que quepa en pantalla */
+            margin: 0 auto;
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .plan-image-gallery {
+             display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .plan-image-container img {
+            width: 100%;
+            height: auto; /* Ajuste automático de altura */
+            object-fit: contain; /* Contener la imagen sin recortar */
+            display: block;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 100%);
+            color: #fff;
+            padding: 25px 15px 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-item-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Tabla de Inversión --- */
+        .investment-table {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: left; /* Contenido de tabla a la izquierda */
+        }
+
+        .investment-table-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 1rem;
+        }
+
+        .investment-table-row:last-child {
+            border-bottom: none;
+        }
+        
+        /* Fila de Total */
+        .investment-table-row.total {
+            background: rgba(168, 85, 247, 0.05);
+            font-weight: 700;
+            border-top: 2px solid var(--color-primary);
+        }
+
+        .investment-table-row .label {
+            color: #C0C0C0;
+            font-weight: 500;
+        }
+
+        .investment-table-row .value {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .investment-table-row.total .label {
+            color: var(--color-text);
+            font-size: 1.1rem;
+        }
+        .investment-table-row.total .value {
+             color: var(--color-primary);
+             font-size: 1.3rem;
+             font-weight: 700;
+        }
+
+        /* --- Navegación (Flechas al CENTRO) --- */
+        .nav-container {
+            position: fixed;
+            /* Centrado vertical */
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            z-index: 20;
+            pointer-events: none; /* Permite click "a través" */
+        }
+
+        .nav-button {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: all; /* Los botones sí son clickeables */
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background: var(--color-primary);
+            color: #fff;
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.2;
+            cursor: not-allowed;
+            border-color: var(--color-border);
+            color: var(--color-border);
+        }
+
+        /* --- Controles Superiores (Contador, Audio) --- */
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            font-size: 0.9rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-border);
+            padding: 8px 16px;
+            border-radius: 50px;
+            z-index: 20;
+            backdrop-filter: blur(5px);
+        }
+
+        .audio-toggle {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            backdrop-filter: blur(5px);
+        }
+
+        .audio-toggle:hover {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+        }
+
+        /* --- Slide de Contacto --- */
+        .contact-content {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+            width: 100%;
+            margin: auto; /* Centrar el contenido */
+        }
+
+        .contact-content .subtitle {
+            margin-bottom: 60px;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--color-border);
+            color: #888;
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+        
+        .footer p {
+            margin-top: 5px;
+            color: var(--color-primary);
+            opacity: 0.7;
+        }
+
+        /* --- Scrollbar Personalizado (para slides con scroll) --- */
+        .content-slide::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-slide::-webkit-scrollbar-track {
+            background: var(--color-card-bg);
+        }
+
+        .content-slide::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 4px;
+        }
+
+        .content-slide::-webkit-scrollbar-thumb:hover {
+            background: var(--color-primary-dark);
+        }
+
+        /* --- Modal para videos --- */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 900px;
+            height: 80%;
+            max-height: 500px;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .video-modal-content video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Ajusta el video al modal */
+        }
+
+        .video-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-modal-close:hover {
+            background: var(--color-primary-dark);
+        }
+
+        /* --- Responsividad --- */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 60px 20px; /* Menos padding en móvil */
+            }
+
+            .content-slide {
+                padding: 60px 20px 80px 20px; /* Más padding abajo para el scroll */
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .plan-image-gallery {
+                 grid-template-columns: 1fr;
+                 gap: 20px;
+            }
+
+            .media-gallery {
+                grid-template-columns: repeat(2, 1fr); /* 2x2 en móvil para Slide 8 */
+                gap: 15px;
+            }
+
+            .gallery-item {
+                aspect-ratio: 16/9; /* Sigue proporción de video */
+            }
+
+            .nav-button {
+                width: 45px;
+                height: 45px;
+                font-size: 1.4rem;
+            }
+
+            .nav-container {
+                padding: 0 15px;
+            }
+
+            .slide-counter {
+                top: 20px;
+                right: 20px;
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+
+            .audio-toggle {
+                top: 20px;
+                left: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+
+            .video-modal-content {
+                width: 95%;
+                height: auto;
+                max-height: 80vh;
+            }
+            
+            .video-modal-close {
+                top: 10px;
+                right: 10px;
+                width: 35px;
+                height: 35px;
+                font-size: 1.2rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="presentation-container">
+        <div class="slides-wrapper">
+            <div class="slides-container" id="slidesContainer">
+
+                <!-- Slide 1: Hero -->
+                <section class="slide hero-slide" data-slide="0">
+                    <video autoplay muted loop playsinline>
+                        <!-- Video de Hero -->
+                        <source src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761949922/angel3_xbqroe.mp4" type="video/mp4">
+                    </video>
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <div class="logo-group">
+                            <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761891745/img8_johvzg.png" alt="Logo HR">
+                            <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761891755/Captura_de_pantalla_2025-10-30_a_la_s_11.06.58_p.m._wxugr3.png" alt="Logo INVI">
+                        </div>
+                        <h1>Hernández y Dávalos 286</h1>
+                        <p class="tagline">Vivienda Contemporánea en CDMX</p>
+                        <div class="hero-info">
+                            <p><span class="highlight">12 DEPARTAMENTOS</span> de 52m² aprox.</p>
+                            <p><span class="highlight">JUAN E.H. DÁVALOS #286</span></p>
+                            <p>ALCALDÍA CUAUHTÉMOC, CDMX</p>
+                        </div>
+                        <button class="cta-button" onclick="nextSlide()">Descubre el Proyecto</button>
+                    </div>
+                </section>
+
+                <!-- Slide 2: Ubicación -->
+                <section class="slide content-slide" data-slide="1">
+                    <div style="width: 100%; max-width: 1200px; margin: 0 auto;">
+                        <h2>Ubicación Estratégica</h2>
+                        <p class="subtitle">Centro de la Ciudad de México</p>
+                        
+                        <div class="content-grid">
+                            <div class="video-thumbnail-wrapper" style="grid-column: span 1 / span 1;" data-video-src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761948971/hd286_nrksf6.mp4">
+                                <video muted loop playsinline src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761948971/hd286_nrksf6.mp4"></video>
+                                <!-- Sin overlay de play -->
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 20px; justify-content: center;">
+                                <div class="card">
+                                    <h3>Ubicación Premium</h3>
+                                    <p>En el corazón de la Alcaldía Cuauhtémoc, rodeado de comercios y servicios de clase mundial.</p>
+                                </div>
+                                <div class="card">
+                                    <h3>Transporte Accesible</h3>
+                                    <p>Cerca de múltiples estaciones de metro y principales vías de comunicación.</p>
+                                </div>
+                                 <div class="card">
+                                    <h3>Inversión Segura</h3>
+                                    <p>Zona consolidada con alto potencial de revalorización inmobiliaria.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 3: El Proyecto -->
+                <section class="slide content-slide" data-slide="2">
+                     <div style="width: 100%; max-width: 1200px; margin: 0 auto;">
+                        <h2>El Proyecto</h2>
+                        <p class="subtitle">12 Departamentos Modernos</p>
+                        
+                        <div class="content-grid">
+                            <div class="card">
+                                <h3>Especificaciones</h3>
+                                <ul>
+                                    <li>12 Departamentos de 52m² aprox.</li>
+                                    <li>2 Recámaras amplias</li>
+                                    <li>Sala y Comedor integrados</li>
+                                    <li>Cocina moderna equipada</li>
+                                    <li>Cuarto de Lavado independiente</li>
+                                </ul>
+                            </div>
+                            <div class="card">
+                                <h3>Características</h3>
+                                <ul>
+                                    <li>Diseño Contemporáneo</li>
+                                    <li>Acabados Premium</li>
+                                    <li>Financiamiento Flexible</li>
+                                    <li>Arquitectura moderna</li>
+                                    <li>Materiales de calidad</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 4: Concepto y Diseño -->
+                <section class="slide content-slide" data-slide="3">
+                    <div style="width: 100%; max-width: 1100px; margin: 0 auto; text-align: center;">
+                        <h2>Concepto y Diseño</h2>
+                        <p class="subtitle">Arquitectura Vanguardista</p>
+                        
+                        <div class="video-thumbnail-wrapper" data-video-src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761881871/r20pro_exs5j8.mp4">
+                             <video muted loop playsinline src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761881871/r20pro_exs5j8.mp4"></video>
+                             <!-- Sin overlay de play -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 5: Galería de Interiores -->
+                <section class="slide content-slide" data-slide="4">
+                    <div style="width: 100%; max-width: 1400px; margin: 0 auto;">
+                        <h2>Galería de Interiores</h2>
+                        <p class="subtitle">Espacios Diseñados con Detalle</p>
+                        
+                        <!-- Galería de 4 videos -->
+                        <!-- REVERTIDO: Se quitó el style="grid-template-columns: repeat(2, 1fr);" -->
+                        <div class="media-gallery">
+                            <div class="gallery-item" data-video-src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761951262/Dpro1_wjx5s8.mp4">
+                                <video muted loop playsinline src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761951262/Dpro1_wjx5s8.mp4"></video>
+                            </div>
+                            <div class="gallery-item" data-video-src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761951386/Dpro2_ftiqf1.mp4">
+                                <video muted loop playsinline src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761951386/Dpro2_ftiqf1.mp4"></video>
+                            </div>
+                            <div class="gallery-item" data-video-src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761951935/Dpro3_ihfasg.mp4">
+                                <video muted loop playsinline src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761951935/Dpro3_ihfasg.mp4"></video>
+                            </div>
+                            <div class="gallery-item" data-video-src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761952191/Dpro4_ksmzgs.mp4">
+                                <video muted loop playsinline src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761952191/Dpro4_ksmzgs.mp4"></video>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 6: Planos -->
+                <section class="slide content-slide" data-slide="5">
+                    <div style="width: 100%; max-width: 1400px; margin: 0 auto;">
+                        <h2>Planos y Distribución</h2>
+                        <p class="subtitle">Espacios Optimizados</p>
+                        
+                        <div class="plan-image-gallery">
+                            <div class="plan-image-container">
+                                <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761952294/img45_hxx8sy.jpg" alt="Plano 1">
+                            </div>
+                            <div class="plan-image-container">
+                                <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761952305/img78_oz8npc.jpg" alt="Plano 2">
+                            </div>
+                            <div class="plan-image-container">
+                                <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761952312/img79_iwpos6.jpg" alt="Plano 3">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 7: Inversión -->
+                <section class="slide content-slide" data-slide="6">
+                    <div style="width: 100%; max-width: 900px; margin: 0 auto;">
+                        <h2>Esquema de Inversión</h2>
+                        <p class="subtitle">Financiamiento Flexible</p>
+                        
+                         <div class="content-grid">
+                            <div>
+                                <h3 style="text-align: center; color: var(--color-primary); margin-bottom: 20px; font-size: 1.2rem;">Opciones de Pago</h3>
+                                <div class="investment-table">
+                                    <div class="investment-table-row">
+                                        <span class="label">Pago Inicial</span>
+                                        <span class="value">$660,000</span>
+                                    </div>
+                                    <div class="investment-table-row">
+                                        <span class="label">A la Entrega</span>
+                                        <span class="value">$150,000</span>
+                                    </div>
+                                    <div class="investment-table-row">
+                                        <span class="label">A 20 Años</span>
+                                        <span class="value">$420,000</span>
+                                    </div>
+                                    <div class="investment-table-row total">
+                                        <span class="label">Inversión Total</span>
+                                        <span class="value">$1,230,000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card" style="margin-top: 20px;">
+                                <h3>Financiamiento Seguro</h3>
+                                <ul>
+                                    <li>Términos flexibles adaptados</li>
+                                    <li>Firma con agrupación Social Denmex</li>
+                                    <li>Firma con notario público</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 8: Amenidades -->
+                <section class="slide content-slide" data-slide="7">
+                    <div style="width: 100%; max-width: 1200px; margin: 0 auto;">
+                        <h2>Amenidades y Ubicación</h2>
+                        <p class="subtitle">Servicios y Lugares de Interés Cercanos</p>
+                        
+                        <!-- REVERTIDO: Se quitó el style="grid-template-columns: repeat(2, 1fr);" -->
+                        <div class="media-gallery">
+                            <div class="gallery-item" style="aspect-ratio: 4/3;">
+                                <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761943212/centro-medico_v2iued.jpg" alt="Centro Médico Siglo XXI">
+                                <div class="gallery-item-label">Centro Médico Siglo XXI</div>
+                            </div>
+                            <div class="gallery-item" style="aspect-ratio: 4/3;">
+                                <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761950456/chabacano_tjihow.png" alt="Metro Chabacano">
+                                <div class="gallery-item-label">Metro Chabacano</div>
+                            </div>
+                            <div class="gallery-item" style="aspect-ratio: 4/3;">
+                                <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761939278/parque-delta_e2qghs.jpg" alt="Parque Delta">
+                                <div class="gallery-item-label">Parque Delta</div>
+                            </div>
+                            <div class="gallery-item" style="aspect-ratio: 4/3;">
+                                <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761950522/Mercado_de_Jamaica_tidllm.jpg" alt="Mercado de Jamaica">
+                                <div class="gallery-item-label">Mercado de Jamaica</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 9: Contacto -->
+                <section class="slide content-slide" data-slide="8" style="display: flex; align-items: center; justify-content: center;">
+                    <div class="contact-content">
+                        <h2>¿Listo para Invertir?</h2>
+                        
+                        <!-- Botón de WhatsApp -->
+                        <a href="https://wa.me/5543669778?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20proyecto%20Hern%C3%A1ndez%20y%20D%C3%A1valos%20286" target="_blank" class="cta-button">
+                            Solicitar más información
+                        </a>
+                        
+                        <div class="footer">
+                            © 2025 Hernández y Dávalos 286. Todos los derechos reservados.
+                            <p>Presentación Interactiva Premium</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Botón de Audio -->
+    <button class="audio-toggle" id="audioToggle" onclick="toggleAudio()">🔇</button>
+    
+    <!-- Navegación Lateral (Flechas) -->
+    <nav class="nav-container">
+        <button class="nav-button" id="prevBtn" onclick="prevSlide()" title="Anterior">❮</button>
+        <button class="nav-button" id="nextBtn" onclick="nextSlide()" title="Siguiente">❯</button>
+    </nav>
+
+    <!-- Contador de Slides -->
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">9</span>
+    </div>
+
+    <!-- Modal para Videos (Lightbox) -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <button class="video-modal-close" id="closeModal">X</button>
+            <video id="modalVideo" src="" controls playsinline></video>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slidesContainer = document.getElementById('slidesContainer');
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let isMuted = true;
+        const videoModal = document.getElementById('videoModal');
+        const modalVideo = document.getElementById('modalVideo');
+        const closeModalButton = document.getElementById('closeModal');
+
+        // Función principal para actualizar la vista del slide
+        function updateSlide() {
+            // TRANSICIÓN HORIZONTAL LATERAL
+            const offset = -currentSlideIndex * 100;
+            slidesContainer.style.transform = `translateX(${offset}vw)`;
+
+            // Actualizar contador
+            document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
+
+            // Deshabilitar botones en los extremos
+            document.getElementById('prevBtn').disabled = currentSlideIndex === 0;
+            document.getElementById('nextBtn').disabled = currentSlideIndex === totalSlides - 1;
+            
+            // Pausar todos los videos
+            document.querySelectorAll('video').forEach(video => {
+                video.pause();
+                if (!video.closest('.video-modal')) {
+                    video.currentTime = 0; 
+                }
+            });
+            
+            // Reproducir videos solo en el slide actual
+            const currentSlideElement = slides[currentSlideIndex];
+            if (currentSlideElement) {
+                const videosInCurrentSlide = currentSlideElement.querySelectorAll('video:not(.video-modal-content video)');
+                videosInCurrentSlide.forEach(video => {
+                    video.muted = isMuted;
+                    video.play().catch(e => console.log("Autoplay blocked"));
+                });
+            }
+        }
+
+        // Ir al siguiente slide
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                currentSlideIndex++;
+                updateSlide();
+            }
+        }
+
+        // Ir al slide anterior
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                updateSlide();
+            }
+        }
+
+        // Control de audio para todos los videos
+        function toggleAudio() {
+            isMuted = !isMuted;
+            const btn = document.getElementById('audioToggle');
+            btn.textContent = isMuted ? '🔇' : '🔊';
+            
+            document.querySelectorAll('video').forEach(video => {
+                video.muted = isMuted;
+            });
+        }
+
+        // Abrir modal de video
+        function openVideoModal(videoSrc) {
+            modalVideo.src = videoSrc;
+            modalVideo.muted = false; // Desmutear al abrir en modal
+            modalVideo.play().catch(e => console.log("Modal autoplay blocked"));
+            videoModal.classList.add('active');
+            // Pausar videos de fondo
+            document.querySelectorAll('.hero-slide video, .video-thumbnail-wrapper video, .gallery-item video').forEach(video => video.pause());
+        }
+
+        // Cerrar modal de video
+        function closeVideoModal() {
+            modalVideo.pause();
+            modalVideo.src = ""; // Limpiar src
+            videoModal.classList.remove('active');
+            updateSlide(); // Reanudar videos del slide actual
+        }
+
+        // Asignar eventos de clic a los contenedores de video
+        document.querySelectorAll('.video-thumbnail-wrapper, .gallery-item').forEach(wrapper => {
+            wrapper.addEventListener('click', () => {
+                // Solo abrir modal si tiene un data-video-src
+                const videoSrc = wrapper.dataset.videoSrc;
+                if (videoSrc) {
+                    openVideoModal(videoSrc);
+                }
+            });
+        });
+
+        // Evento para cerrar el modal
+        closeModalButton.addEventListener('click', closeVideoModal);
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                closeVideoModal();
+            }
+        });
+
+        // Navegación con teclado (flechas)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && !videoModal.classList.contains('active')) {
+                e.preventDefault();
+                nextSlide();
+            }
+            if (e.key === 'ArrowLeft' && !videoModal.classList.contains('active')) {
+                e.preventDefault();
+                prevSlide();
+            }
+            if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+                e.preventDefault();
+                closeVideoModal();
+            }
+        });
+        
+        // Navegación con scroll (rueda del mouse)
+        let lastWheelTime = 0;
+        document.addEventListener('wheel', (e) => {
+            if (videoModal.classList.contains('active')) return;
+
+            const now = new Date().getTime();
+            if (now - lastWheelTime < 800) return; 
+            lastWheelTime = now;
+
+            // No navegar si el usuario está haciendo scroll dentro de un slide
+            const currentSlideElement = slides[currentSlideIndex];
+            if (currentSlideElement.scrollHeight > currentSlideElement.clientHeight && currentSlideElement.classList.contains('content-slide')) {
+                 // Si el slide tiene scroll vertical, no cambiar de slide
+                 // (Esta lógica simple asume que el scroll vertical es más prioritario)
+                 // Se podría mejorar verificando si está al inicio o al final del scroll
+                 return;
+            }
+
+            if (e.deltaY > 0) { // Scroll hacia abajo
+                nextSlide();
+            } else if (e.deltaY < 0) { // Scroll hacia arriba
+                prevSlide();
+            }
+        }, { passive: false });
+
+        // Inicialización
+        document.getElementById('totalSlides').textContent = totalSlides;
+        updateSlide(); // Configura el estado inicial
+    </script>
+
+</body>
+</html>
