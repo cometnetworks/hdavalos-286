@@ -329,6 +329,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            
+            /* Arreglo para bug de renderizado en Chrome */
+            backface-visibility: hidden;
+            transform: translateZ(0);
         }
 
         .gallery-item:hover {
@@ -838,7 +842,6 @@
                         <p class="subtitle">Espacios Diseñados con Detalle</p>
                         
                         <!-- Galería de 4 videos -->
-                        <!-- REVERTIDO: Se quitó el style="grid-template-columns: repeat(2, 1fr);" -->
                         <div class="media-gallery">
                             <div class="gallery-item" data-video-src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761951262/Dpro1_wjx5s8.mp4">
                                 <video muted loop playsinline src="https://res.cloudinary.com/dtlpkbbcp/video/upload/v1761951262/Dpro1_wjx5s8.mp4"></video>
@@ -923,7 +926,6 @@
                         <h2>Amenidades y Ubicación</h2>
                         <p class="subtitle">Servicios y Lugares de Interés Cercanos</p>
                         
-                        <!-- REVERTIDO: Se quitó el style="grid-template-columns: repeat(2, 1fr);" -->
                         <div class="media-gallery">
                             <div class="gallery-item" style="aspect-ratio: 4/3;">
                                 <img src="https://res.cloudinary.com/dtlpkbbcp/image/upload/v1761943212/centro-medico_v2iued.jpg" alt="Centro Médico Siglo XXI">
@@ -951,7 +953,7 @@
                         <h2>¿Listo para Invertir?</h2>
                         
                         <!-- Botón de WhatsApp -->
-                        <a href="https://wa.me/5543669778?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20proyecto%20Hern%C3%A1ndez%20y%20D%C3%A1valos%20286" target="_blank" class="cta-button">
+                        <a href="https://wa.me/5543669778?text=Hola%2C%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20proyecto%20Hern%C3%A1ndez%20y%20D%C3%A1valos%20286" target="_blank" class="cta-button">
                             Solicitar más información
                         </a>
                         
@@ -989,10 +991,33 @@
     </div>
 
     <script>
+        // --- INICIO: CÓDIGO PARA OCULTAR PRECIOS ---
+        // Este código se ejecuta primero, antes que nada.
+        const urlParams = new URLSearchParams(window.location.search);
+        const sinPrecio = urlParams.get('sinprecio');
+
+        if (sinPrecio === 'true') {
+            // El Slide 7 (Inversión) corresponde a data-slide="6"
+            const inversionSlide = document.querySelector('[data-slide="6"]'); 
+            
+            if (inversionSlide) {
+                inversionSlide.remove(); // Borra la diapositiva de precios
+            }
+        }
+        // --- FIN: CÓDIGO PARA OCULTAR PRECIOS ---
+
+
+        // --- INICIO: LÓGICA PRINCIPAL DE SLIDES ---
+        // Estas variables se declaran DESPUÉS de que el script de arriba
+        // haya tenido la oportunidad de borrar un slide.
+
         let currentSlideIndex = 0;
         const slidesContainer = document.getElementById('slidesContainer');
+        
+        // Esta es la parte clave: se cuentan los slides *restantes*
         const slides = document.querySelectorAll('.slide');
-        const totalSlides = slides.length;
+        const totalSlides = slides.length; // 'totalSlides' será 9 (con precios) u 8 (sin precios)
+
         let isMuted = true;
         const videoModal = document.getElementById('videoModal');
         const modalVideo = document.getElementById('modalVideo');
@@ -1004,7 +1029,7 @@
             const offset = -currentSlideIndex * 100;
             slidesContainer.style.transform = `translateX(${offset}vw)`;
 
-            // Actualizar contador
+            // Actualizar contador (usará 'totalSlides' correcto)
             document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
 
             // Deshabilitar botones en los extremos
@@ -1122,9 +1147,6 @@
             // No navegar si el usuario está haciendo scroll dentro de un slide
             const currentSlideElement = slides[currentSlideIndex];
             if (currentSlideElement.scrollHeight > currentSlideElement.clientHeight && currentSlideElement.classList.contains('content-slide')) {
-                 // Si el slide tiene scroll vertical, no cambiar de slide
-                 // (Esta lógica simple asume que el scroll vertical es más prioritario)
-                 // Se podría mejorar verificando si está al inicio o al final del scroll
                  return;
             }
 
@@ -1136,6 +1158,7 @@
         }, { passive: false });
 
         // Inicialización
+        // Ahora esto usa el 'totalSlides' correcto (8 o 9)
         document.getElementById('totalSlides').textContent = totalSlides;
         updateSlide(); // Configura el estado inicial
     </script>
